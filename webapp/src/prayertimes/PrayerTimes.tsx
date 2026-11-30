@@ -39,7 +39,8 @@ const PrayerTimes = ({ config = Default }) => {
     const timeout = setTimeout(async () => {
       if (data.times.length > 0)
         setData(await updatePrayerTimesData(data, config))
-      if (config.screenOnOff) {
+      // Do not change the screen state while no prayer times are available.
+      if (config.screenOnOff && data.times.length > 0) {
         var screenState = determineScreenStatus(data)
         if (screenState !== screenOn) {
           if (screenState) {
