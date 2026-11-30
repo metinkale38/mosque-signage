@@ -41,7 +41,7 @@ const PrayerTimes = ({ config = Default }) => {
         setData(await updatePrayerTimesData(data, config))
       if (config.screenOnOff) {
         var screenState = determineScreenStatus(data)
-        if (screenState !== screenOn) {
+        if (screenState !== undefined && screenState !== screenOn) {
           if (screenState) {
             SystemUtils.on();
           } else {
